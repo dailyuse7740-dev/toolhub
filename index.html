@@ -6,6 +6,8 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#0b6e4f" />
     <link rel="icon" href="data:," />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
     <title>ToolHub — Free Online Tools: Text to Speech, Image Compressor, Image Resizer, Word Counter, Age Calculator &amp; QR Code Generator</title>
     <meta name="description" content="ToolHub offers 44 free online tools with no sign-up — Text to Speech, Image Compressor, Compress Image to KB Size, Image Resizer, Image to PDF, QR Code Generator, Word Counter, Age Calculator, Currency Converter, BMI Calculator, Password Generator and Unit Converter. Fast, mobile-friendly and private — everything runs in your browser." />
     <meta name="keywords" content="free online tools, text to speech, text to voice, image compressor, compress image to kb, image resizer, resize image online, image to pdf, qr code generator, word counter, age calculator, currency converter, bmi calculator, password generator, unit converter, percentage calculator, emi calculator" />
@@ -2625,5 +2627,13 @@
       renderGrid();
       route();
 </script>
+    <script>
+      // Free PWA: register the offline service worker (no-op where unsupported).
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+    </script>
 </body>
 </html>
